@@ -18,6 +18,10 @@ Node.js 20 o superior y npm.
 
 La clave solo se lee en el servidor Node; no se envía al bundle del navegador. Al cargar el catálogo, el servidor consulta una página de hasta 50 dispositivos por marca para Apple, Samsung, Google y Xiaomi. La respuesta se guarda durante 30 días, por lo que la primera carga puede consumir hasta cuatro solicitudes y las siguientes usan la caché. Las fichas del catálogo editorial pueden hacer una búsqueda puntual adicional, también guardada durante 30 días. El plan gratuito documenta 50 solicitudes por mes y 5 por minuto.
 
+### Despliegue en Vercel
+
+Las rutas de MobileAPI están implementadas como Vercel Functions en `api/mobileapi/`; el servidor Node local (`server/index.mjs`) no se ejecuta en producción en Vercel. En **Project Settings → Environment Variables**, configura `MOBILEAPI_API_KEY` para Production (y Preview, si corresponde), sin prefijo `VITE_`. Después de guardar o cambiar la clave, vuelve a desplegar para que las funciones reciban el valor.
+
 Sin una clave, o si la API no está disponible, la aplicación sigue con el catálogo local. El archivo `.env.example` muestra el formato de configuración.
 
 ## Comandos
