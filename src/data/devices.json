@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "iphone-15",
+    "brand": "Apple",
+    "model": "iPhone 15",
+    "releaseYear": 2023,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 599,
+      "currentRefurbishedUsd": 489,
+      "fairPriceMaxUsd": 530
+    },
+    "support": {
+      "osUpdatesUntil": 2028,
+      "securityUpdatesUntil": 2030,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.1” OLED",
+      "processor": "A16 Bionic",
+      "ram": "6 GB",
+      "baseStorage": "128 GB",
+      "battery": "Todo el día"
+    },
+    "scores": {
+      "dailyUse": 9,
+      "gaming": 8,
+      "cameras": 9,
+      "batteryLife": 7,
+      "valueForMoney": 8
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Un iPhone equilibrado que sigue sintiéndose actual.",
+      "pros": [
+        "Cámara principal excelente",
+        "USB-C y buena pantalla",
+        "Le quedan años de soporte"
+      ],
+      "cons": [
+        "La pantalla se queda en 60 Hz",
+        "Paga cerca del precio justo para que convenga"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Mejor valor y fotos por menos dinero"
+        },
+        {
+          "id": "galaxy-s24",
+          "name": "Samsung Galaxy S24",
+          "reason": "Pantalla más fluida y zoom versátil"
+        }
+      ]
+    },
+    "weeklyInterest": 98,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg"
+  },
+  {
+    "id": "galaxy-s24",
+    "brand": "Samsung",
+    "model": "Galaxy S24",
+    "releaseYear": 2024,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 549,
+      "currentRefurbishedUsd": 429,
+      "fairPriceMaxUsd": 500
+    },
+    "support": {
+      "osUpdatesUntil": 2031,
+      "securityUpdatesUntil": 2031,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.2” AMOLED 120 Hz",
+      "processor": "Exynos 2400",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Todo el día"
+    },
+    "scores": {
+      "dailyUse": 9,
+      "gaming": 8,
+      "cameras": 8,
+      "batteryLife": 8,
+      "valueForMoney": 9
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Mucho teléfono y soporte largo por un precio razonable.",
+      "pros": [
+        "Siete años de actualizaciones",
+        "Pantalla brillante y fluida",
+        "Tamaño cómodo"
+      ],
+      "cons": [
+        "La batería es correcta, no excepcional",
+        "El precio nuevo aún puede bajar"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Más batería y gran cámara por menos"
+        },
+        {
+          "id": "iphone-15",
+          "name": "Apple iPhone 15",
+          "reason": "Si prefieres iOS y vídeo"
+        }
+      ]
+    },
+    "weeklyInterest": 96,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-5g-sm-s921.jpg"
+  },
+  {
+    "id": "pixel-9a",
+    "brand": "Google",
+    "model": "Pixel 9a",
+    "releaseYear": 2025,
+    "category": "Gama media",
+    "pricing": {
+      "launchPriceUsd": 499,
+      "currentNewUsd": 449,
+      "currentRefurbishedUsd": 369,
+      "fairPriceMaxUsd": 420
+    },
+    "support": {
+      "osUpdatesUntil": 2032,
+      "securityUpdatesUntil": 2032,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.3” OLED 120 Hz",
+      "processor": "Google Tensor G4",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Más de un día"
+    },
+    "scores": {
+      "dailyUse": 9,
+      "gaming": 7,
+      "cameras": 9,
+      "batteryLife": 9,
+      "valueForMoney": 10
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "La compra inteligente para casi todo el mundo.",
+      "pros": [
+        "Fotos excelentes sin esfuerzo",
+        "Batería para un día largo",
+        "Soporte hasta 2032"
+      ],
+      "cons": [
+        "No es el mejor para juegos exigentes",
+        "Carga más lenta que algunos rivales"
+      ],
+      "alternatives": [
+        {
+          "id": "galaxy-a56",
+          "name": "Samsung Galaxy A56",
+          "reason": "Pantalla grande y carga más rápida"
+        },
+        {
+          "id": "iphone-15",
+          "name": "Apple iPhone 15",
+          "reason": "Mejor vídeo si encuentras una oferta"
+        }
+      ]
+    },
+    "weeklyInterest": 100,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9a.jpg"
+  },
+  {
+    "id": "galaxy-a56",
+    "brand": "Samsung",
+    "model": "Galaxy A56",
+    "releaseYear": 2025,
+    "category": "Gama media",
+    "pricing": {
+      "launchPriceUsd": 499,
+      "currentNewUsd": 399,
+      "currentRefurbishedUsd": 329,
+      "fairPriceMaxUsd": 370
+    },
+    "support": {
+      "osUpdatesUntil": 2031,
+      "securityUpdatesUntil": 2031,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.7” AMOLED 120 Hz",
+      "processor": "Exynos 1580",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Más de un día"
+    },
+    "scores": {
+      "dailyUse": 8,
+      "gaming": 7,
+      "cameras": 7,
+      "batteryLife": 9,
+      "valueForMoney": 9
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Pantalla grande, batería sólida y años de tranquilidad.",
+      "pros": [
+        "Pantalla amplia y fluida",
+        "Buena autonomía",
+        "Soporte prolongado"
+      ],
+      "cons": [
+        "Es grande para manos pequeñas",
+        "Cámara nocturna normalita"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Mejores fotos y tamaño más compacto"
+        },
+        {
+          "id": "redmi-note-14-pro",
+          "name": "Redmi Note 14 Pro",
+          "reason": "Más almacenamiento por menos"
+        }
+      ]
+    },
+    "weeklyInterest": 93,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a56-.jpg"
+  },
+  {
+    "id": "iphone-14-pro",
+    "brand": "Apple",
+    "model": "iPhone 14 Pro",
+    "releaseYear": 2022,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 999,
+      "currentNewUsd": 649,
+      "currentRefurbishedUsd": 449,
+      "fairPriceMaxUsd": 430
+    },
+    "support": {
+      "osUpdatesUntil": 2027,
+      "securityUpdatesUntil": 2029,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.1” OLED 120 Hz",
+      "processor": "A16 Bionic",
+      "ram": "6 GB",
+      "baseStorage": "128 GB",
+      "battery": "Un día"
+    },
+    "scores": {
+      "dailyUse": 8,
+      "gaming": 8,
+      "cameras": 9,
+      "batteryLife": 6,
+      "valueForMoney": 6
+    },
+    "verdict": {
+      "status": "depends",
+      "badge": "Solo en oferta / reacondicionado",
+      "headline": "Todavía es potente, pero el precio nuevo ya no tiene sentido.",
+      "pros": [
+        "Cámara versátil y gran vídeo",
+        "Pantalla muy fluida",
+        "Rendimiento de sobra"
+      ],
+      "cons": [
+        "Batería usada puede estar degradada",
+        "Solo conviene reacondicionado y con garantía"
+      ],
+      "alternatives": [
+        {
+          "id": "iphone-15",
+          "name": "Apple iPhone 15",
+          "reason": "Más nuevo, USB-C y batería con menos uso"
+        },
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Nuevo, con garantía y soporte más largo"
+        }
+      ]
+    },
+    "weeklyInterest": 88,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro.jpg"
+  },
+  {
+    "id": "redmi-note-14-pro",
+    "brand": "Xiaomi",
+    "model": "Redmi Note 14 Pro 5G",
+    "releaseYear": 2025,
+    "category": "Gama media",
+    "pricing": {
+      "launchPriceUsd": 349,
+      "currentNewUsd": 279,
+      "currentRefurbishedUsd": 229,
+      "fairPriceMaxUsd": 260
+    },
+    "support": {
+      "osUpdatesUntil": 2029,
+      "securityUpdatesUntil": 2029,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.67” AMOLED 120 Hz",
+      "processor": "Dimensity 7300 Ultra",
+      "ram": "8 GB",
+      "baseStorage": "256 GB",
+      "battery": "Más de un día"
+    },
+    "scores": {
+      "dailyUse": 8,
+      "gaming": 7,
+      "cameras": 8,
+      "batteryLife": 9,
+      "valueForMoney": 9
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Mucho almacenamiento y una pantalla vistosa por poco.",
+      "pros": [
+        "256 GB de base",
+        "Carga rápida y batería grande",
+        "Precio competitivo"
+      ],
+      "cons": [
+        "Apps preinstaladas que conviene quitar",
+        "Soporte más corto que Pixel o Samsung"
+      ],
+      "alternatives": [
+        {
+          "id": "galaxy-a56",
+          "name": "Samsung Galaxy A56",
+          "reason": "Mejor soporte y software más limpio"
+        },
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Cámara superior y más actualizaciones"
+        }
+      ]
+    },
+    "weeklyInterest": 90,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-5g.jpg"
+  },
+  {
+    "id": "pixel-8-pro",
+    "brand": "Google",
+    "model": "Pixel 8 Pro",
+    "releaseYear": 2023,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 999,
+      "currentNewUsd": 599,
+      "currentRefurbishedUsd": 399,
+      "fairPriceMaxUsd": 450
+    },
+    "support": {
+      "osUpdatesUntil": 2030,
+      "securityUpdatesUntil": 2030,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.7” LTPO OLED 120 Hz",
+      "processor": "Google Tensor G3",
+      "ram": "12 GB",
+      "baseStorage": "128 GB",
+      "battery": "Un día"
+    },
+    "scores": {
+      "dailyUse": 8,
+      "gaming": 7,
+      "cameras": 10,
+      "batteryLife": 7,
+      "valueForMoney": 8
+    },
+    "verdict": {
+      "status": "depends",
+      "badge": "Solo en oferta / reacondicionado",
+      "headline": "Las cámaras siguen compitiendo con modelos nuevos; busca buen precio.",
+      "pros": [
+        "Zoom y retratos excelentes",
+        "Pantalla de primera",
+        "Soporte hasta 2030"
+      ],
+      "cons": [
+        "Se calienta con tareas pesadas",
+        "Compra reacondicionado con garantía"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Más nuevo y cuesta menos"
+        },
+        {
+          "id": "galaxy-s24",
+          "name": "Samsung Galaxy S24",
+          "reason": "Más compacto y mejor para juegos"
+        }
+      ]
+    },
+    "weeklyInterest": 82,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"
+  },
+  {
+    "id": "poco-x7-pro",
+    "brand": "POCO",
+    "model": "X7 Pro",
+    "releaseYear": 2025,
+    "category": "Gama media",
+    "pricing": {
+      "launchPriceUsd": 399,
+      "currentNewUsd": 329,
+      "currentRefurbishedUsd": 279,
+      "fairPriceMaxUsd": 310
+    },
+    "support": {
+      "osUpdatesUntil": 2029,
+      "securityUpdatesUntil": 2029,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.67” AMOLED 120 Hz",
+      "processor": "Dimensity 8400 Ultra",
+      "ram": "8 GB",
+      "baseStorage": "256 GB",
+      "battery": "Más de un día"
+    },
+    "scores": {
+      "dailyUse": 8,
+      "gaming": 10,
+      "cameras": 6,
+      "batteryLife": 9,
+      "valueForMoney": 9
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Rendimiento de juego difícil de igualar a este precio.",
+      "pros": [
+        "Corre juegos exigentes con soltura",
+        "Carga muy rápida",
+        "256 GB incluidos"
+      ],
+      "cons": [
+        "Cámara secundaria floja",
+        "Interfaz con anuncios y apps extra"
+      ],
+      "alternatives": [
+        {
+          "id": "galaxy-s24",
+          "name": "Samsung Galaxy S24",
+          "reason": "Mejores cámaras y más años de soporte"
+        },
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Fotos superiores y Android más limpio"
+        }
+      ]
+    },
+    "weeklyInterest": 91,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x7-pro.jpg"
+  },
+  {
+    "id": "iphone-13",
+    "brand": "Apple",
+    "model": "iPhone 13",
+    "releaseYear": 2021,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 399,
+      "currentRefurbishedUsd": 279,
+      "fairPriceMaxUsd": 300
+    },
+    "support": {
+      "osUpdatesUntil": 2026,
+      "securityUpdatesUntil": 2028,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.1” OLED",
+      "processor": "A15 Bionic",
+      "ram": "4 GB",
+      "baseStorage": "128 GB",
+      "battery": "Un día si está en buen estado"
+    },
+    "scores": {
+      "dailyUse": 7,
+      "gaming": 7,
+      "cameras": 7,
+      "batteryLife": 5,
+      "valueForMoney": 7
+    },
+    "verdict": {
+      "status": "depends",
+      "badge": "Solo en oferta / reacondicionado",
+      "headline": "Aún cumple, pero solo vale la pena barato y con batería revisada.",
+      "pros": [
+        "Rendimiento todavía fluido",
+        "Buena cámara para redes",
+        "Fácil de encontrar reacondicionado"
+      ],
+      "cons": [
+        "Le queda menos soporte de sistema",
+        "Salud de batería es clave"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Nuevo, mejor batería y más soporte"
+        },
+        {
+          "id": "redmi-note-14-pro",
+          "name": "Redmi Note 14 Pro",
+          "reason": "Más almacenamiento y garantía nuevo"
+        }
+      ]
+    },
+    "weeklyInterest": 76,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg"
+  },
+  {
+    "id": "galaxy-s21",
+    "brand": "Samsung",
+    "model": "Galaxy S21",
+    "releaseYear": 2021,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 249,
+      "currentRefurbishedUsd": 159,
+      "fairPriceMaxUsd": 170
+    },
+    "support": {
+      "osUpdatesUntil": 2025,
+      "securityUpdatesUntil": 2026,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.2” AMOLED 120 Hz",
+      "processor": "Exynos 2100",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Un día con uso ligero"
+    },
+    "scores": {
+      "dailyUse": 5,
+      "gaming": 5,
+      "cameras": 6,
+      "batteryLife": 4,
+      "valueForMoney": 4
+    },
+    "verdict": {
+      "status": "avoid",
+      "badge": "No recomendado hoy",
+      "headline": "Su soporte está terminando y hay opciones más seguras por poco más.",
+      "pros": [
+        "Pantalla aún agradable",
+        "Cámara principal correcta"
+      ],
+      "cons": [
+        "Actualizaciones de seguridad por finalizar",
+        "Batería y rendimiento ya acusan la edad",
+        "No pagues precio de gama media actual"
+      ],
+      "alternatives": [
+        {
+          "id": "galaxy-a56",
+          "name": "Samsung Galaxy A56",
+          "reason": "Nuevo, con garantía y soporte hasta 2031"
+        },
+        {
+          "id": "redmi-note-14-pro",
+          "name": "Redmi Note 14 Pro",
+          "reason": "Más batería y rendimiento por poco más"
+        }
+      ]
+    },
+    "weeklyInterest": 72,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s21-5g-r.jpg"
+  },
+  {
+    "id": "iphone-11",
+    "brand": "Apple",
+    "model": "iPhone 11",
+    "releaseYear": 2019,
+    "category": "Económico",
+    "pricing": {
+      "launchPriceUsd": 699,
+      "currentNewUsd": 199,
+      "currentRefurbishedUsd": 119,
+      "fairPriceMaxUsd": 110
+    },
+    "support": {
+      "osUpdatesUntil": 2025,
+      "securityUpdatesUntil": 2027,
+      "has5G": false
+    },
+    "specsSummary": {
+      "screen": "6.1” LCD",
+      "processor": "A13 Bionic",
+      "ram": "4 GB",
+      "baseStorage": "64 GB",
+      "battery": "Probablemente necesita cambio"
+    },
+    "scores": {
+      "dailyUse": 4,
+      "gaming": 3,
+      "cameras": 4,
+      "batteryLife": 3,
+      "valueForMoney": 3
+    },
+    "verdict": {
+      "status": "avoid",
+      "badge": "No recomendado hoy",
+      "headline": "Demasiado antiguo para recomendarlo como compra principal.",
+      "pros": [
+        "Puede servir como teléfono de emergencia",
+        "Face ID y apps básicas funcionan"
+      ],
+      "cons": [
+        "Sin 5G y con poco almacenamiento",
+        "Soporte de sistema ya terminó",
+        "Batería posiblemente degradada"
+      ],
+      "alternatives": [
+        {
+          "id": "redmi-note-14-pro",
+          "name": "Redmi Note 14 Pro",
+          "reason": "Mucho más moderno en todos los aspectos"
+        },
+        {
+          "id": "galaxy-a56",
+          "name": "Samsung Galaxy A56",
+          "reason": "Más soporte y garantía"
+        }
+      ]
+    },
+    "weeklyInterest": 69,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11.jpg"
+  },
+  {
+    "id": "pixel-7",
+    "brand": "Google",
+    "model": "Pixel 7",
+    "releaseYear": 2022,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 599,
+      "currentNewUsd": 299,
+      "currentRefurbishedUsd": 199,
+      "fairPriceMaxUsd": 210
+    },
+    "support": {
+      "osUpdatesUntil": 2025,
+      "securityUpdatesUntil": 2027,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.3” OLED 90 Hz",
+      "processor": "Google Tensor G2",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Un día"
+    },
+    "scores": {
+      "dailyUse": 5,
+      "gaming": 5,
+      "cameras": 7,
+      "batteryLife": 5,
+      "valueForMoney": 5
+    },
+    "verdict": {
+      "status": "avoid",
+      "badge": "No recomendado hoy",
+      "headline": "Las fotos siguen bien, pero el soporte de sistema terminó.",
+      "pros": [
+        "Cámara principal todavía buena",
+        "Android sencillo"
+      ],
+      "cons": [
+        "Sin nuevas versiones principales de Android",
+        "Puede calentarse",
+        "No pagues más de US$210"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Cámara mejorada y soporte hasta 2032"
+        },
+        {
+          "id": "galaxy-a56",
+          "name": "Samsung Galaxy A56",
+          "reason": "Gran pantalla y muchos años de soporte"
+        }
+      ]
+    },
+    "weeklyInterest": 65,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel7-new.jpg"
+  },
+  {
+    "id": "iphone-16",
+    "brand": "Apple",
+    "model": "iPhone 16",
+    "releaseYear": 2024,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 699,
+      "currentRefurbishedUsd": 579,
+      "fairPriceMaxUsd": 630
+    },
+    "support": {
+      "osUpdatesUntil": 2031,
+      "securityUpdatesUntil": 2033,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.1” OLED",
+      "processor": "A18",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Todo el día"
+    },
+    "scores": {
+      "dailyUse": 9,
+      "gaming": 9,
+      "cameras": 9,
+      "batteryLife": 8,
+      "valueForMoney": 8
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Un iPhone reciente y completo si lo encuentras cerca de su precio justo.",
+      "pros": [
+        "Buen rendimiento para varios años",
+        "Cámaras confiables y vídeo excelente",
+        "USB-C y soporte prolongado"
+      ],
+      "cons": [
+        "La pantalla sigue en 60 Hz",
+        "El precio nuevo puede acercarse al de modelos superiores"
+      ],
+      "alternatives": [
+        {
+          "id": "iphone-15",
+          "name": "Apple iPhone 15",
+          "reason": "Ahorra si no necesitas el chip más reciente"
+        },
+        {
+          "id": "pixel-10",
+          "name": "Google Pixel 10",
+          "reason": "Mejor pantalla y Android con cámara versátil"
+        }
+      ]
+    },
+    "weeklyInterest": 89,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg"
+  },
+  {
+    "id": "galaxy-s25",
+    "brand": "Samsung",
+    "model": "Galaxy S25",
+    "releaseYear": 2025,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 649,
+      "currentRefurbishedUsd": 529,
+      "fairPriceMaxUsd": 590
+    },
+    "support": {
+      "osUpdatesUntil": 2032,
+      "securityUpdatesUntil": 2032,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.2” AMOLED 120 Hz",
+      "processor": "Snapdragon 8 Elite",
+      "ram": "12 GB",
+      "baseStorage": "128 GB",
+      "battery": "Todo el día"
+    },
+    "scores": {
+      "dailyUse": 9,
+      "gaming": 9,
+      "cameras": 9,
+      "batteryLife": 8,
+      "valueForMoney": 9
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Potencia de gama alta y siete años de soporte en un tamaño cómodo.",
+      "pros": [
+        "Rendimiento rápido para juegos y multitarea",
+        "Pantalla brillante de 120 Hz",
+        "Largo soporte de seguridad"
+      ],
+      "cons": [
+        "La autonomía es buena, pero no sobresaliente",
+        "Busca descuento frente a la generación nueva"
+      ],
+      "alternatives": [
+        {
+          "id": "galaxy-s24",
+          "name": "Samsung Galaxy S24",
+          "reason": "Gran ahorro por una experiencia parecida"
+        },
+        {
+          "id": "iphone-16",
+          "name": "Apple iPhone 16",
+          "reason": "Alternativa si prefieres iOS y vídeo"
+        }
+      ]
+    },
+    "weeklyInterest": 87,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg"
+  },
+  {
+    "id": "pixel-10",
+    "brand": "Google",
+    "model": "Pixel 10",
+    "releaseYear": 2025,
+    "category": "Gama alta",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 699,
+      "currentRefurbishedUsd": 579,
+      "fairPriceMaxUsd": 630
+    },
+    "support": {
+      "osUpdatesUntil": 2032,
+      "securityUpdatesUntil": 2032,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.3” OLED 120 Hz",
+      "processor": "Google Tensor G5",
+      "ram": "12 GB",
+      "baseStorage": "128 GB",
+      "battery": "Todo el día"
+    },
+    "scores": {
+      "dailyUse": 9,
+      "gaming": 8,
+      "cameras": 10,
+      "batteryLife": 8,
+      "valueForMoney": 8
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Cámara excelente, Android sencillo y soporte para largo rato.",
+      "pros": [
+        "Fotos consistentes en casi cualquier luz",
+        "Siete años de actualizaciones",
+        "Pantalla fluida y diseño cómodo"
+      ],
+      "cons": [
+        "Carga más lenta que varios competidores",
+        "No es el más potente para sesiones largas de juego"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Gran cámara por bastante menos"
+        },
+        {
+          "id": "galaxy-s25",
+          "name": "Samsung Galaxy S25",
+          "reason": "Más potencia para juegos exigentes"
+        }
+      ]
+    },
+    "weeklyInterest": 85,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-.jpg"
+  },
+  {
+    "id": "galaxy-a36",
+    "brand": "Samsung",
+    "model": "Galaxy A36 5G",
+    "releaseYear": 2025,
+    "category": "Gama media",
+    "pricing": {
+      "launchPriceUsd": 399,
+      "currentNewUsd": 299,
+      "currentRefurbishedUsd": 239,
+      "fairPriceMaxUsd": 275
+    },
+    "support": {
+      "osUpdatesUntil": 2031,
+      "securityUpdatesUntil": 2031,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.7” AMOLED 120 Hz",
+      "processor": "Snapdragon 6 Gen 3",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Más de un día"
+    },
+    "scores": {
+      "dailyUse": 8,
+      "gaming": 6,
+      "cameras": 7,
+      "batteryLife": 8,
+      "valueForMoney": 8
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Una opción segura para el día a día con buena pantalla y años de soporte.",
+      "pros": [
+        "Pantalla grande y fluida",
+        "Actualizaciones hasta 2031",
+        "Resistente al agua y al polvo"
+      ],
+      "cons": [
+        "No es la mejor opción para juegos pesados",
+        "Las cámaras secundarias son sencillas"
+      ],
+      "alternatives": [
+        {
+          "id": "galaxy-a56",
+          "name": "Samsung Galaxy A56",
+          "reason": "Mejor cámara y más rendimiento"
+        },
+        {
+          "id": "redmi-note-14-pro",
+          "name": "Redmi Note 14 Pro",
+          "reason": "Más almacenamiento por un precio parecido"
+        }
+      ]
+    },
+    "weeklyInterest": 81,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a36.jpg"
+  },
+  {
+    "id": "poco-f7",
+    "brand": "POCO",
+    "model": "F7",
+    "releaseYear": 2025,
+    "category": "Gama media",
+    "pricing": {
+      "launchPriceUsd": 449,
+      "currentNewUsd": 379,
+      "currentRefurbishedUsd": 319,
+      "fairPriceMaxUsd": 350
+    },
+    "support": {
+      "osUpdatesUntil": 2029,
+      "securityUpdatesUntil": 2031,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.83” AMOLED 120 Hz",
+      "processor": "Snapdragon 8s Gen 4",
+      "ram": "12 GB",
+      "baseStorage": "256 GB",
+      "battery": "Más de un día"
+    },
+    "scores": {
+      "dailyUse": 9,
+      "gaming": 10,
+      "cameras": 7,
+      "batteryLife": 9,
+      "valueForMoney": 9
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Un celular rapidísimo para jugar sin pagar precio de gama alta.",
+      "pros": [
+        "Muy buen rendimiento en juegos",
+        "Batería amplia y carga rápida",
+        "Mucho almacenamiento de base"
+      ],
+      "cons": [
+        "Es grande y pesado",
+        "La cámara no alcanza a los Pixel o iPhone"
+      ],
+      "alternatives": [
+        {
+          "id": "poco-x7-pro",
+          "name": "POCO X7 Pro",
+          "reason": "Ahorra y sigue siendo muy bueno para jugar"
+        },
+        {
+          "id": "galaxy-s25",
+          "name": "Samsung Galaxy S25",
+          "reason": "Mejores cámaras y soporte más largo"
+        }
+      ]
+    },
+    "weeklyInterest": 83,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f7.jpg"
+  },
+  {
+    "id": "nothing-phone-3a",
+    "brand": "Nothing",
+    "model": "Phone (3a)",
+    "releaseYear": 2025,
+    "category": "Gama media",
+    "pricing": {
+      "launchPriceUsd": 379,
+      "currentNewUsd": 329,
+      "currentRefurbishedUsd": 269,
+      "fairPriceMaxUsd": 300
+    },
+    "support": {
+      "osUpdatesUntil": 2028,
+      "securityUpdatesUntil": 2031,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.77” AMOLED 120 Hz",
+      "processor": "Snapdragon 7s Gen 3",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Todo el día"
+    },
+    "scores": {
+      "dailyUse": 8,
+      "gaming": 7,
+      "cameras": 8,
+      "batteryLife": 8,
+      "valueForMoney": 8
+    },
+    "verdict": {
+      "status": "buy",
+      "badge": "Compra recomendada",
+      "headline": "Diseño distinto y experiencia limpia a precio de gama media.",
+      "pros": [
+        "Diseño llamativo y buena pantalla",
+        "Android ligero y sin exceso de apps",
+        "Teleobjetivo útil para retratos"
+      ],
+      "cons": [
+        "Menos años de versiones que Google o Samsung",
+        "La disponibilidad local puede variar"
+      ],
+      "alternatives": [
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Más soporte y fotos más confiables"
+        },
+        {
+          "id": "galaxy-a56",
+          "name": "Samsung Galaxy A56",
+          "reason": "Más años de actualizaciones de sistema"
+        }
+      ]
+    },
+    "weeklyInterest": 77,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/nothing-phone-3a.jpg"
+  },
+  {
+    "id": "moto-g-power-2025",
+    "brand": "Motorola",
+    "model": "Moto G Power 5G (2025)",
+    "releaseYear": 2025,
+    "category": "Económico",
+    "pricing": {
+      "launchPriceUsd": 299,
+      "currentNewUsd": 229,
+      "currentRefurbishedUsd": 169,
+      "fairPriceMaxUsd": 195
+    },
+    "support": {
+      "osUpdatesUntil": 2027,
+      "securityUpdatesUntil": 2028,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.8” LCD 120 Hz",
+      "processor": "Dimensity 6300",
+      "ram": "8 GB",
+      "baseStorage": "128 GB",
+      "battery": "Más de un día"
+    },
+    "scores": {
+      "dailyUse": 7,
+      "gaming": 5,
+      "cameras": 6,
+      "batteryLife": 9,
+      "valueForMoney": 7
+    },
+    "verdict": {
+      "status": "depends",
+      "badge": "Solo en oferta / reacondicionado",
+      "headline": "Buena batería y pantalla grande; conviene si lo consigues a precio económico.",
+      "pros": [
+        "Autonomía para todo el día",
+        "Pantalla grande y fluida",
+        "Carga inalámbrica en esta gama"
+      ],
+      "cons": [
+        "Soporte de sistema más corto",
+        "Cámara modesta de noche"
+      ],
+      "alternatives": [
+        {
+          "id": "galaxy-a36",
+          "name": "Samsung Galaxy A36 5G",
+          "reason": "Más soporte y mejor pantalla"
+        },
+        {
+          "id": "redmi-note-14-pro",
+          "name": "Redmi Note 14 Pro",
+          "reason": "Mejor cámara y más almacenamiento"
+        }
+      ]
+    },
+    "weeklyInterest": 68,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g-power-2025.jpg"
+  },
+  {
+    "id": "iphone-12",
+    "brand": "Apple",
+    "model": "iPhone 12",
+    "releaseYear": 2020,
+    "category": "Económico",
+    "pricing": {
+      "launchPriceUsd": 799,
+      "currentNewUsd": 249,
+      "currentRefurbishedUsd": 159,
+      "fairPriceMaxUsd": 140
+    },
+    "support": {
+      "osUpdatesUntil": 2025,
+      "securityUpdatesUntil": 2027,
+      "has5G": true
+    },
+    "specsSummary": {
+      "screen": "6.1” OLED",
+      "processor": "A14 Bionic",
+      "ram": "4 GB",
+      "baseStorage": "64 GB",
+      "battery": "Probablemente necesita cambio"
+    },
+    "scores": {
+      "dailyUse": 5,
+      "gaming": 5,
+      "cameras": 5,
+      "batteryLife": 4,
+      "valueForMoney": 4
+    },
+    "verdict": {
+      "status": "avoid",
+      "badge": "No recomendado hoy",
+      "headline": "Ya tiene demasiados años: compra solo si es muy barato y con batería nueva.",
+      "pros": [
+        "Pantalla OLED todavía agradable",
+        "Puede servir como teléfono secundario"
+      ],
+      "cons": [
+        "Soporte de sistema terminado",
+        "Batería y almacenamiento limitados",
+        "Revisa piezas y salud de batería antes de pagar"
+      ],
+      "alternatives": [
+        {
+          "id": "iphone-13",
+          "name": "Apple iPhone 13",
+          "reason": "Mejor batería y unos años más de vida útil"
+        },
+        {
+          "id": "pixel-9a",
+          "name": "Google Pixel 9a",
+          "reason": "Nuevo, con garantía y soporte prolongado"
+        }
+      ]
+    },
+    "weeklyInterest": 61,
+    "imageUrl": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12.jpg"
+  }
+]
