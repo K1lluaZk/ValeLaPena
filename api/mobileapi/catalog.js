@@ -1,4 +1,5 @@
-import { getMobileApiCatalog, sendVercelResult } from '../../server/mobileapiVercel.mjs';
+import { getCatalogPage } from '../../server/catalogPages.mjs';
+import { sendVercelResult } from '../../server/mobileapiVercel.mjs';
 
 export default async function handler(request, response) {
   if (request.method !== 'GET') {
@@ -9,6 +10,7 @@ export default async function handler(request, response) {
     });
   }
 
-  const value = await getMobileApiCatalog(process.env.MOBILEAPI_API_KEY);
+  const url = new URL(request.url ?? '/', 'https://vercel.local');
+  const value = await getCatalogPage(process.env.MOBILEAPI_API_KEY, url.searchParams);
   return sendVercelResult(response, value);
 }

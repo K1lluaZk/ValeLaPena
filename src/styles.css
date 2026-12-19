@@ -46,3 +46,7 @@
 .catalog-source-note.mobileapi i{background:#34d399;box-shadow:0 0 8px #34d39988}
 .catalog-source-note.loading i{background:#fbbf24;animation:pulse 1s infinite alternate}
 .catalog-source-note.local i{background:#fbbf24}
+.catalog-pagination{display:flex;align-items:center;justify-content:center;gap:16px;margin:28px 0 8px;color:#94a3b8;font-size:13px}
+.catalog-pagination button{border:1px solid #334155;border-radius:9px;background:#1e293b;color:#e2e8f0;padding:9px 15px;cursor:pointer}
+.catalog-pagination button:hover:not(:disabled){border-color:#34d399}
+.catalog-pagination button:disabled{opacity:.4;cursor:default}

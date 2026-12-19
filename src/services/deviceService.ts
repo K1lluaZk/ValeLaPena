@@ -10,13 +10,18 @@ export interface LiveDeviceResult {
 export interface DeviceCatalogResult {
   devices: Device[];
   source: 'mobileapi' | 'local';
-  reason?: 'api_key_missing' | 'api_error';
-  remoteCount?: number;
+  reason?: 'api_key_missing' | 'api_error' | 'rate_limited';
+  page: number;
+  pageSize: number;
+  total: number | null;
+  hasNext: boolean;
+  hasPrevious: boolean;
 }
 interface MobileApiRecord {
   id?: number | string;
   name?: string;
   manufacturer_name?: string;
+  manufacturer?: { name?: string };
   brand_name?: string;
   brand?: string | { name?: string };
   device_type?: string;
@@ -36,7 +41,7 @@ interface MobileApiRecord {
 
 function normalized(value: string): string { return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
 function recordBrand(record: MobileApiRecord): string {
-  return record.manufacturer_name || record.brand_name || (typeof record.brand === 'string' ? record.brand : record.brand?.name) || 'Otra marca';
+  return record.manufacturer_name || record.manufacturer?.name || record.brand_name || (typeof record.brand === 'string' ? record.brand : record.brand?.name) || 'Otra marca';
 }
 function releaseYear(record: MobileApiRecord): number {
   const value = `${record.release_date ?? ''} ${record.name ?? ''} ${record.description ?? ''}`;
@@ -59,7 +64,8 @@ function localMatchesRecord(device: Device, record: MobileApiRecord): boolean {
   const brandMatches = brand === localBrand || (['poco', 'redmi', 'xiaomi'].includes(brand) && ['poco', 'redmi', 'xiaomi'].includes(localBrand));
   const name = normalized(record.name ?? '');
   const model = normalized(device.model);
-  return brandMatches && (name.includes(model) || model.includes(name));
+  const withoutBrand = name.startsWith(brand + ' ') ? name.slice(brand.length + 1) : name;
+  return brandMatches && Boolean(name) && (withoutBrand === model || name === normalized(device.brand + ' ' + device.model));
 }
 function mergeApiData(device: Device, record: MobileApiRecord): Device {
   const hardware = record.hardware?.trim();
@@ -139,32 +145,48 @@ function pickRecord(payload: unknown, device: Device): MobileApiRecord | undefin
   return candidate;
 }
 
-export async function getDeviceCatalog(): Promise<DeviceCatalogResult> {
-  const fallback = localDevices.map((device) => ({ ...device, dataSource: 'local' as const }));
+export function getEditorialDevices(): Device[] {
+  return localDevices.map((device) => ({ ...device, dataSource: 'local' }));
+}
+
+export function getEditorialPage(page = 1, query = '', pageSize = 20, devices = getEditorialDevices()): DeviceCatalogResult {
+  const terms = normalized(query).split(' ').filter(Boolean);
+  const matches = devices.filter((device) => {
+    const text = normalized([device.brand, device.model, device.releaseYear, device.category].join(' '));
+    return terms.every((term) => text.includes(term));
+  });
+  return {
+    devices: matches.slice((page - 1) * pageSize, page * pageSize),
+    source: 'local', page, pageSize, total: matches.length,
+    hasNext: page * pageSize < matches.length, hasPrevious: page > 1,
+  };
+}
+
+export async function getDeviceCatalog(page = 1, query = '', signal?: AbortSignal): Promise<DeviceCatalogResult> {
+  const params = new URLSearchParams({ page: String(page), limit: '20' });
+  if (query.trim()) params.set('q', query.trim());
   try {
-    const response = await fetch('/api/mobileapi/catalog', { headers: { Accept: 'application/json' } });
-    const payload = await response.json() as { code?: string; data?: { devices?: MobileApiRecord[] } };
+    const response = await fetch('/api/mobileapi/catalog?' + params, { headers: { Accept: 'application/json' }, signal });
+    const payload = await response.json() as {
+      code?: string;
+      data?: { devices?: MobileApiRecord[]; page: number; pageSize: number; total: number | null; hasNext: boolean; hasPrevious: boolean };
+    };
     if (!response.ok || !Array.isArray(payload.data?.devices)) {
-      return { devices: fallback, source: 'local', reason: payload.code === 'api_key_missing' ? 'api_key_missing' : 'api_error' };
+      return { ...getEditorialPage(page, query), reason: payload.code === 'api_key_missing' ? 'api_key_missing' : payload.code === 'rate_limited' ? 'rate_limited' : 'api_error' };
     }
-    const remoteRecords = payload.data.devices;
-    const enrichedLocal = fallback.map((device) => {
-      const match = remoteRecords.find((record) => localMatchesRecord(device, record));
-      return match ? mergeApiData(device, match) : device;
+    const data = payload.data;
+    const seen = new Set<string>();
+    const devices = data.devices!.flatMap((record) => {
+      const key = String(record.id ?? normalized(recordBrand(record) + ' ' + (record.name ?? '')));
+      if (seen.has(key)) return [];
+      seen.add(key);
+      const editorial = localDevices.find((device) => localMatchesRecord(device, record));
+      return [editorial ? mergeApiData(editorial, record) : createApiDevice(record)];
     });
-    const matchedRecordIds = new Set(enrichedLocal.filter((device) => device.dataSource === 'mobileapi').map((device) => device.apiDeviceId));
-    const apiOnly = remoteRecords
-      .filter((record) => !matchedRecordIds.has(typeof record.id === 'number' ? record.id : Number(record.id)))
-      .map(createApiDevice);
-    const unique = new Map<string, Device>();
-    for (const device of [...enrichedLocal, ...apiOnly]) {
-      const key = `${normalized(device.brand)}:${normalized(device.model)}`;
-      if (!unique.has(key)) unique.set(key, device);
-    }
-    const devices = [...unique.values()].sort((a, b) => b.releaseYear - a.releaseYear || (b.weeklyInterest ?? 0) - (a.weeklyInterest ?? 0));
-    return { devices, source: 'mobileapi', remoteCount: remoteRecords.length };
-  } catch {
-    return { devices: fallback, source: 'local', reason: 'api_error' };
+    return { devices, source: 'mobileapi', page: data.page, pageSize: data.pageSize, total: data.total, hasNext: data.hasNext, hasPrevious: data.hasPrevious };
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    return { ...getEditorialPage(page, query), reason: 'api_error' };
   }
 }
 

@@ -30,63 +30,6 @@ async function readThrough(key, loader) {
   return pending;
 }
 
-function releaseYear(device) {
-  const year = `${device.release_date ?? ''} ${device.name ?? ''}`.match(/\b(19|20)\d{2}\b/)?.[0];
-  return year ? Number(year) : 0;
-}
-
-export function filterSmartphones(records) {
-  return records.filter((device) => device.device_type?.toLowerCase() === 'phone'
-    && Boolean(device.screen_resolution && (device.hardware || device.storage || device.camera))
-    && releaseYear(device) >= 2018)
-    .sort((a, b) => releaseYear(b) - releaseYear(a));
-}
-
-export async function getMobileApiCatalog(apiKey, fetcher = fetch) {
-  if (!apiKey?.trim()) return result(503, { code: 'api_key_missing', message: 'MobileAPI no está configurada.' });
-
-  try {
-    const payload = await readThrough('catalog:apple-samsung-google-xiaomi', async () => {
-      const manufacturers = ['Apple', 'Samsung', 'Google', 'Xiaomi'];
-      const settled = await Promise.allSettled(manufacturers.map(async (manufacturer) => {
-        const url = new URL('https://api.mobileapi.dev/devices/by-manufacturer/');
-        url.searchParams.set('manufacturer', manufacturer);
-        url.searchParams.set('page', '1');
-        url.searchParams.set('limit', '50');
-        const response = await fetcher(url, {
-          headers: { Authorization: `Token ${apiKey.trim()}`, Accept: 'application/json' },
-          signal: AbortSignal.timeout(15000),
-        });
-        if (response.status === 204) return { manufacturer, devices: [] };
-        if (!response.ok) throw apiError(response.status, response.status === 401 ? 'api_key_invalid' : response.status === 429 ? 'rate_limited' : 'upstream_error');
-        const body = await response.json();
-        const devices = body.devices ?? body.data?.devices ?? body.results;
-        if (!Array.isArray(devices)) throw apiError(502, 'api_invalid_response');
-        return { manufacturer, devices };
-      }));
-
-      const successful = settled.filter((entry) => entry.status === 'fulfilled').map((entry) => entry.value);
-      if (successful.length === 0) throw settled.find((entry) => entry.status === 'rejected')?.reason ?? apiError(502, 'upstream_error');
-
-      const unique = new Map();
-      for (const item of successful) {
-        for (const device of item.devices) {
-          const key = `${device.manufacturer_name ?? device.brand_name ?? device.brand?.name ?? ''}:${device.name ?? device.id}`.toLowerCase();
-          if (!unique.has(key)) unique.set(key, device);
-        }
-      }
-
-      const devices = filterSmartphones([...unique.values()]);
-      return { data: { total: devices.length, manufacturers: successful.map((item) => item.manufacturer), devices }, cachedAt: Date.now() };
-    });
-    return result(200, payload, true);
-  } catch (error) {
-    const status = error.status === 429 ? 429 : 502;
-    const code = ['api_key_invalid', 'rate_limited', 'api_invalid_response'].includes(error.message) ? error.message : 'upstream_error';
-    return result(status, { code, message: 'MobileAPI no pudo cargar el catálogo.' });
-  }
-}
-
 export async function getMobileApiDevice(apiKey, name, manufacturer, fetcher = fetch) {
   if (!apiKey?.trim()) return result(503, { code: 'api_key_missing', message: 'MobileAPI no está configurada.' });
   const device = catalog.find((item) => normalized(item.brand) === normalized(manufacturer)
