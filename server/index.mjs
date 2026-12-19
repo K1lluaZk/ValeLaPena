@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getCatalogPage } from './catalogPages.mjs';
+import { handleEditorial } from './editorialService.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cachePath = path.join(projectRoot, '.cache', 'mobileapi-cache.json');
@@ -84,6 +85,21 @@ async function searchMobileApi(url, response) {
 
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
+  if (url.pathname === '/api/editorial') {
+    let body;
+    if (request.method === 'POST') {
+      try {
+        let raw = '';
+        for await (const chunk of request) {
+          raw += chunk.toString();
+          if (raw.length > 1000000) return sendJson(response, 413, { code: 'body_too_large' });
+        }
+        body = JSON.parse(raw);
+      } catch { return sendJson(response, 400, { code: 'invalid_json' }); }
+    }
+    const result = await handleEditorial(request.method, url.searchParams, request.headers.authorization, body);
+    return sendJson(response, result.status, result.body);
+  }
   if (url.pathname === '/api/mobileapi/catalog') {
     if (request.method !== 'GET') return sendJson(response, 405, { code: 'method_not_allowed', message: 'Solo se permite GET.' });
     const result = await getCatalogPage(process.env.MOBILEAPI_API_KEY, url.searchParams);

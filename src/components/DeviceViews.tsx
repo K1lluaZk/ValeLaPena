@@ -31,7 +31,7 @@ export function DeviceCard({ device, onSelect, featured = false, currency }: { d
 const scoreLabels = { dailyUse: 'Uso diario', gaming: 'Gaming', cameras: 'Cámaras', batteryLife: 'Batería' } as const;
 type SyncStatus = 'idle' | 'loading' | 'mobileapi' | 'api_key_missing' | 'api_error' | 'no_match';
 
-export function DeviceDetail({ device, devices, onSelect, onCompare, currency, syncStatus }: { device: Device; devices: Device[]; onSelect: (id: string) => void; onCompare: () => void; currency: Currency; syncStatus: SyncStatus }) {
+export function DeviceDetail({ device, devices, onSelect, onCompare, onEdit, currency, syncStatus }: { device: Device; devices: Device[]; onSelect: (id: string) => void; onCompare: () => void; onEdit: () => void; currency: Currency; syncStatus: SyncStatus }) {
   const alternatives = device.verdict.alternatives.map((alternative) => ({ ...alternative, device: devices.find((item) => item.id === alternative.id) })).filter((item) => item.device);
   const profiles = [{ key: 'dailyUse', label: 'Uso diario', Icon: Heart }, { key: 'gaming', label: 'Gaming', Icon: Gamepad2 }, { key: 'cameras', label: 'Cámaras', Icon: Camera }, { key: 'batteryLife', label: 'Batería', Icon: Battery }] as const;
   const [profile, setProfile] = React.useState<(typeof profiles)[number]['key']>('dailyUse');
@@ -39,13 +39,14 @@ export function DeviceDetail({ device, devices, onSelect, onCompare, currency, s
   const profileMessage = score >= 9 ? `Excelente opción para ${scoreLabels[profile].toLowerCase()}.` : score >= 7 ? `Cumple bien para ${scoreLabels[profile].toLowerCase()}, con algún compromiso.` : `Hay opciones más adecuadas para ${scoreLabels[profile].toLowerCase()}.`;
 
   return <section className="detail-view">
-    <button className="back-link" onClick={() => onSelect('')}>← Volver al catálogo</button>
+    <div className="detail-actions"><button className="back-link" onClick={() => onSelect('')}>← Volver al catálogo</button><button className="back-link" onClick={onEdit}>Panel editorial</button></div>
     <div className={`verdict-banner ${statusTone[device.verdict.status]}`}>
       <DevicePhoto device={device} className="device-photo-detail" />
       <div className="verdict-copy"><VerdictPill device={device} /><h2>{device.verdict.headline}</h2><p>{device.brand} {device.model}{device.releaseYear ? ` · lanzado en ${device.releaseYear}` : ''}</p></div>
       <div className="banner-price"><span>Precio máximo justo</span><strong>{device.pricingKnown === false ? '—' : formatMoney(device.pricing.fairPriceMaxUsd, currency)}</strong><small>{device.pricingKnown === false ? 'Precio local no verificado' : 'nuevo o reacondicionado verificado'}</small></div>
     </div>
     <div className={`source-note ${syncStatus}`}><i />{syncStatus === 'loading' ? 'Consultando ficha técnica e imagen en MobileAPI…' : syncStatus === 'mobileapi' ? 'Ficha técnica e imagen de MobileAPI. Precios, soporte y veredicto editorial se validan por separado.' : syncStatus === 'api_key_missing' ? 'Usando el catálogo local. Configura MOBILEAPI_API_KEY en .env para conectar MobileAPI.' : syncStatus === 'api_error' ? 'MobileAPI no respondió; mostramos los datos locales.' : syncStatus === 'no_match' ? 'No encontramos una coincidencia segura en MobileAPI; mostramos los datos locales.' : 'Datos de referencia del catálogo local.'}</div>
+    {device.review && <div className="source-note mobileapi"><i /><span>Revisión editorial del {device.review.reviewedAt} · <a href={device.review.priceSource} target="_blank" rel="noreferrer">Fuente de precios</a> · <a href={device.review.supportSource} target="_blank" rel="noreferrer">Fuente de soporte</a></span></div>}
     {device.supportKnown !== false && device.support.securityUpdatesUntil <= 2026 && <div className="security-alert"><ShieldCheck size={18} /><span>Alerta: Soporte de seguridad por finalizar o finalizado. Último año estimado: {device.support.securityUpdatesUntil}.</span></div>}
 
     <div className="detail-grid"><div className="detail-main">

@@ -2,6 +2,7 @@ export type VerdictStatus = 'buy' | 'depends' | 'avoid';
 export type DeviceCategory = 'Gama alta' | 'Gama media' | 'Económico' | 'Por clasificar';
 export type Currency = 'USD' | 'DOP';
 export interface DeviceAlternative { id: string; name: string; reason: string }
+export interface EditorialReview { reviewedAt: string; priceSource: string; supportSource: string }
 export interface Device {
   id: string; brand: string; model: string; releaseYear: number; category: DeviceCategory; imageUrl: string;
   pricing: { launchPriceUsd: number; currentNewUsd: number; currentRefurbishedUsd: number; fairPriceMaxUsd: number };
@@ -13,6 +14,7 @@ export interface Device {
   scoresKnown?: boolean;
   dataSource?: 'mobileapi' | 'local';
   apiDeviceId?: number;
+  review?: EditorialReview;
   verdict: { status: VerdictStatus; badge: string; headline: string; pros: string[]; cons: string[]; alternatives: DeviceAlternative[] };
   weeklyInterest?: number;
 }

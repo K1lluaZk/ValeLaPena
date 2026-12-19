@@ -1,5 +1,6 @@
 import catalog from '../data/devices.json';
 import type { Device } from '../types/device';
+import { loadReviews } from './editorialService';
 const localDevices = catalog as Device[];
 
 export interface LiveDeviceResult {
@@ -183,7 +184,7 @@ export async function getDeviceCatalog(page = 1, query = '', signal?: AbortSigna
       const editorial = localDevices.find((device) => localMatchesRecord(device, record));
       return [editorial ? mergeApiData(editorial, record) : createApiDevice(record)];
     });
-    return { devices, source: 'mobileapi', page: data.page, pageSize: data.pageSize, total: data.total, hasNext: data.hasNext, hasPrevious: data.hasPrevious };
+    return { devices: await loadReviews(devices, signal), source: 'mobileapi', page: data.page, pageSize: data.pageSize, total: data.total, hasNext: data.hasNext, hasPrevious: data.hasPrevious };
   } catch (error) {
     if (signal?.aborted) throw error;
     return { ...getEditorialPage(page, query), reason: 'api_error' };

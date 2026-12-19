@@ -2,9 +2,11 @@ import React from 'react';
 import { ArrowRight, Check, ChevronDown, GitCompareArrows, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { DeviceCard, DeviceDetail, VerdictPill } from './components/DeviceViews';
 import { CompareModal } from './components/CompareModal';
+import { EditorialEditor } from './components/EditorialEditor';
+import { fetchPublishedReviews, loadEditorialPage, loadReviews } from './services/editorialService';
 import { getDeviceCatalog, getDeviceWithLiveData, getEditorialDevices, getEditorialPage, type DeviceCatalogResult } from './services/deviceService';
 import { RATE_AS_OF, USD_TO_DOP_RATE } from './services/currencyService';
-import type { Currency, Device } from './types/device';
+import type { Currency, Device, DeviceCategory, VerdictStatus } from './types/device';
 import './styles.css';
 
 type Filter = 'Todos' | 'Recomendados' | 'Calidad-precio' | 'Evitar';
@@ -20,6 +22,9 @@ export default function App() {
   const [filter, setFilter] = React.useState<Filter>('Todos');
   const [category, setCategory] = React.useState('Todas las categorías');
   const [compare, setCompare] = React.useState(false);
+  const [editing, setEditing] = React.useState(false);
+  const [reviewRevision, setReviewRevision] = React.useState(0);
+  const [editorialCatalog, setEditorialCatalog] = React.useState<DeviceCatalogResult | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [deviceSync, setDeviceSync] = React.useState<'idle' | 'loading' | 'mobileapi' | 'api_key_missing' | 'api_error' | 'no_match'>('idle');
@@ -29,6 +34,34 @@ export default function App() {
 
   const editorialMode = filter !== 'Todos' || category !== 'Todas las categorías';
   React.useEffect(() => {
+    const controller = new AbortController();
+    loadReviews(editorialDevices, controller.signal).then((reviewed) => {
+      if (controller.signal.aborted) return;
+      const overrides = new Map(reviewed.filter((device) => device.review).map((device) => [device.id, device]));
+      setDevices((previous) => previous.map((device) => overrides.get(device.id) ?? device));
+    });
+    return () => controller.abort();
+  }, []);
+  React.useEffect(() => {
+    if (!editorialMode) return;
+    const controller = new AbortController();
+    const status: VerdictStatus | '' = filter === 'Recomendados' ? 'buy' : filter === 'Evitar' ? 'avoid' : '';
+    const selectedCategory = category === 'Todas las categorías' ? '' : category as DeviceCategory;
+    setLoading(true);
+    loadEditorialPage(page, query, status, selectedCategory, filter === 'Calidad-precio', controller.signal).then((result) => {
+      if (controller.signal.aborted) return;
+      setEditorialCatalog({ ...result, page, pageSize: 20, source: 'local', hasPrevious: page > 1 });
+      setDevices((previous) => {
+        const merged = new Map(previous.map((device) => [device.id, device]));
+        result.devices.forEach((device) => merged.set(device.id, device));
+        return [...merged.values()];
+      });
+    }).catch(() => {
+      if (!controller.signal.aborted) setEditorialCatalog(null);
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [editorialMode, filter, category, page, query, reviewRevision]);
+  React.useEffect(() => {
     const timer = window.setTimeout(() => {
       const value = search.trim().replace(/\s+/g, ' ');
       setQuery(value.length >= 2 ? value : '');
@@ -37,7 +70,7 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [search]);
   React.useEffect(() => {
-    if (editorialMode) { setLoading(false); return; }
+    if (editorialMode) return;
     const controller = new AbortController();
     setLoading(true);
     getDeviceCatalog(page, query, controller.signal).then((result) => {
@@ -67,14 +100,25 @@ export default function App() {
   React.useEffect(() => { try { localStorage.setItem('vale-currency', currency); } catch { /* La app sigue funcionando si el almacenamiento está bloqueado. */ } }, [currency]);
 
   const current = devices.find((device) => device.id === selected);
-  const editorialSubset = editorialDevices.filter((device) => {
+  React.useEffect(() => {
+    if (!current) return;
+    const missing = current.verdict.alternatives.filter((alternative) => !devices.some((device) => device.id === alternative.id)).map((alternative) => alternative.id);
+    if (!missing.length) return;
+    const controller = new AbortController();
+    fetchPublishedReviews(missing, controller.signal).then((reviews) => {
+      if (controller.signal.aborted || !reviews.length) return;
+      setDevices((previous) => [...previous, ...reviews.filter((review) => !previous.some((device) => device.id === review.id))]);
+    });
+    return () => controller.abort();
+  }, [current?.verdict]);
+  const editorialSubset = devices.filter((device) => {
     const byFilter = filter === 'Todos'
       || (filter === 'Recomendados' && device.verdict.status === 'buy')
       || (filter === 'Calidad-precio' && device.scores.valueForMoney >= 9)
       || (filter === 'Evitar' && device.verdict.status === 'avoid');
-    return byFilter && (category === 'Todas las categorías' || device.category === category);
+    return device.pricingKnown !== false && byFilter && (category === 'Todas las categorías' || device.category === category);
   });
-  const visible = editorialMode ? getEditorialPage(page, query, 20, editorialSubset) : catalog;
+  const visible = editorialMode ? editorialCatalog ?? getEditorialPage(page, query, 20, editorialSubset) : catalog;
   const suggestions = query && page === 1 && !loading && query === search.trim().replace(/\s+/g, ' ') ? visible.devices.slice(0, 5) : [];
   const catalogNote = loading ? 'Consultando MobileAPI…'
     : editorialMode ? 'Filtros aplicados al catálogo editorial'
@@ -84,10 +128,15 @@ export default function App() {
   const popular = [...devices].sort((a, b) => (b.weeklyInterest ?? 0) - (a.weeklyInterest ?? 0)).slice(0, 4);
   const pick = (id: string) => { setSelected(id); setSearchOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const showResults = () => { setSearchOpen(false); document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' }); };
+  const onReviewSaved = (reviewed: Device) => {
+    setDevices((previous) => previous.map((device) => device.id === reviewed.id ? reviewed : device));
+    setCatalog((previous) => ({ ...previous, devices: previous.devices.map((device) => device.id === reviewed.id ? reviewed : device) }));
+    setReviewRevision((value) => value + 1);
+    setEditing(false);
+  };
 
   return <div className="app-shell">
     <header className="topbar">
-      <a className="brand-mark" href="#" onClick={(event) => { event.preventDefault(); setSelected(''); }}><span className="brand-icon">V</span><span>¿Vale la pena <b>hoy?</b></span></a>
       <div className="topbar-right">
         <span className="year-chip"><i /> Guía de compra · 2026</span>
         <div className="currency-switch" aria-label="Moneda de visualización">
@@ -98,7 +147,7 @@ export default function App() {
       </div>
     </header>
 
-    {current ? <main className="content detail-content"><DeviceDetail device={current} devices={devices} currency={currency} syncStatus={deviceSync} onSelect={pick} onCompare={() => setCompare(true)} /></main> : <>
+    {current ? <main className="content detail-content"><DeviceDetail device={current} devices={devices} currency={currency} syncStatus={deviceSync} onSelect={pick} onCompare={() => setCompare(true)} onEdit={() => setEditing(true)} /></main> : <>
       <main>
         <section className="hero"><div className="hero-glow" /><div className="hero-inner">
           <div className="hero-kicker"><Sparkles size={14} /> COMPRA CON CONFIANZA</div>
@@ -137,6 +186,7 @@ export default function App() {
       <footer className="footer"><div className="footer-inner"><a className="brand-mark" href="#"><span className="brand-icon">V</span><span>¿Vale la pena <b>hoy?</b></span></a><span>Precios de referencia en USD y RD$ · La conversión no representa una cotización de venta.</span><span>Hecho para comprar mejor <span className="heart">♥</span></span></div></footer>
     </>}
     {compare && devices.length > 1 && <CompareModal devices={devices} initial={current ?? popular[0]} currency={currency} onClose={() => setCompare(false)} />}
+    {editing && current && <EditorialEditor device={current} devices={devices} currency={currency} onClose={() => setEditing(false)} onSaved={onReviewSaved} />}
   </div>;
 }
 
