@@ -28,6 +28,20 @@ Las rutas de MobileAPI están implementadas como Vercel Functions en `api/mobile
 
 Sin una clave, o si la API no está disponible, la aplicación sigue con el catálogo local. El archivo `.env.example` muestra el formato de configuración.
 
+## Panel editorial
+
+Abre una ficha y pulsa **Panel editorial**. Completa precios, soporte, puntuaciones, veredicto, fuentes y fecha. Puedes introducir precios en RD$ o US$ con la tasa de referencia mostrada. La clave editorial se solicita al publicar y solo se mantiene en memoria durante la edición. Las revisiones publicadas aparecen en las fichas y en los filtros editoriales.
+
+### Configurar la persistencia
+
+1. Genera un token aleatorio con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex')")`.
+2. En local, guarda el token como `EDITORIAL_ADMIN_TOKEN` en `.env`. Sin Supabase, las revisiones se guardan en `.cache/editorial-reviews.json`.
+3. Para Vercel, crea un proyecto de Supabase y ejecuta `supabase/editorial.sql` en su SQL Editor.
+4. En las variables privadas del proyecto Vercel configura `SUPABASE_URL`, `SUPABASE_SECRET_KEY` y `EDITORIAL_ADMIN_TOKEN`. Puedes usar la clave antigua `SUPABASE_SERVICE_ROLE_KEY` en lugar de `SUPABASE_SECRET_KEY`.
+5. Despliega de nuevo. Configura variables por separado para Production y Preview si usas ambos entornos.
+
+Las claves de Supabase y del panel pertenecen al servidor. No uses el prefijo `VITE_` ni publiques las claves. La tabla tiene RLS habilitado y la aplicación escribe mediante la función del servidor. La configuración de Supabase es necesaria para conservar revisiones entre despliegues de Vercel.
+
 ## Comandos
 
 - `npm run dev`: inicia Vite y el proxy local de MobileAPI.
