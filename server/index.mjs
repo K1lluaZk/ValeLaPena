@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getCatalogPage } from './catalogPages.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cachePath = path.join(projectRoot, '.cache', 'mobileapi-cache.json');
@@ -35,17 +36,6 @@ function sendJson(response, status, body) {
   response.end(JSON.stringify(body));
 }
 function normalizeKey(value) { return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
-function filterSmartphones(records) {
-  return records.filter((device) => {
-    const releaseYear = Number(device.release_date?.match(/\b(19|20)\d{2}\b/)?.[0] ?? device.name?.match(/\b(19|20)\d{2}\b/)?.[0] ?? 0);
-    return device.device_type?.toLowerCase() === 'phone' && Boolean(device.screen_resolution && (device.hardware || device.storage || device.camera)) && releaseYear >= 2018;
-  }).sort((a, b) => {
-    const yearA = Number(a.release_date?.match(/\b(19|20)\d{2}\b/)?.[0] ?? a.name?.match(/\b(19|20)\d{2}\b/)?.[0] ?? 0);
-    const yearB = Number(b.release_date?.match(/\b(19|20)\d{2}\b/)?.[0] ?? b.name?.match(/\b(19|20)\d{2}\b/)?.[0] ?? 0);
-    return yearB - yearA;
-  });
-}
-
 async function searchMobileApi(url, response) {
   const name = (url.searchParams.get('name') ?? '').trim();
   const manufacturer = (url.searchParams.get('manufacturer') ?? '').trim();
@@ -92,65 +82,12 @@ async function searchMobileApi(url, response) {
   } finally { inFlight.delete(cacheKey); }
 }
 
-async function getPhoneCatalog(response) {
-  const apiKey = process.env.MOBILEAPI_API_KEY?.trim();
-  if (!apiKey) return sendJson(response, 503, { code: 'api_key_missing', message: 'MobileAPI no está configurada; se está usando el catálogo local.' });
-  const cacheKey = 'catalog:phones:apple-samsung-google-xiaomi:limit-50';
-  const cached = cache[cacheKey];
-  if (cached && Date.now() - cached.cachedAt < cacheTtlMs) {
-    const devices = filterSmartphones(cached.data.devices ?? []);
-    return sendJson(response, 200, { ...cached, data: { ...cached.data, total: devices.length, devices }, cached: true });
-  }
-  if (inFlight.has(cacheKey)) {
-    try { return sendJson(response, 200, { ...(await inFlight.get(cacheKey)), cached: true }); }
-    catch { return sendJson(response, 502, { code: 'upstream_error', message: 'No se pudo cargar el catálogo de MobileAPI.' }); }
-  }
-  const request = (async () => {
-    const manufacturers = ['Apple', 'Samsung', 'Google', 'Xiaomi'];
-    const results = await Promise.allSettled(manufacturers.map(async (manufacturer) => {
-      const upstreamUrl = new URL('https://api.mobileapi.dev/devices/by-manufacturer/');
-      upstreamUrl.searchParams.set('manufacturer', manufacturer);
-      upstreamUrl.searchParams.set('page', '1');
-      upstreamUrl.searchParams.set('limit', '50');
-      const upstream = await fetch(upstreamUrl, { headers: { Authorization: `Token ${apiKey}`, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
-      if (upstream.status === 204) return { manufacturer, total: 0, devices: [] };
-      if (!upstream.ok) {
-        const code = upstream.status === 401 ? 'api_key_invalid' : upstream.status === 429 ? 'rate_limited' : 'upstream_error';
-        throw Object.assign(new Error(code), { status: upstream.status });
-      }
-      const data = await upstream.json();
-      const apiDevices = data.devices ?? data.data?.devices ?? data.results;
-      if (!Array.isArray(apiDevices)) throw Object.assign(new Error('api_invalid_response'), { responseFields: Object.keys(data ?? {}) });
-      return { manufacturer, total: Number(data.total ?? apiDevices.length), devices: apiDevices };
-    }));
-    const successful = results.filter((result) => result.status === 'fulfilled').map((result) => result.value);
-    if (successful.length === 0) throw results.find((result) => result.status === 'rejected')?.reason ?? new Error('upstream_error');
-    const unique = new Map();
-    for (const result of successful) for (const device of result.devices) {
-      const key = `${device.manufacturer_name ?? device.brand_name ?? device.brand?.name ?? ''}:${device.name ?? device.id}`.toLowerCase();
-      if (!unique.has(key)) unique.set(key, device);
-    }
-    const smartphones = filterSmartphones([...unique.values()]);
-    const data = { total: smartphones.length, manufacturers: successful.map((result) => result.manufacturer), devices: smartphones };
-    const result = { data, cachedAt: Date.now() };
-    cache[cacheKey] = result;
-    try { await fs.mkdir(path.dirname(cachePath), { recursive: true }); await fs.writeFile(cachePath, JSON.stringify(cache), 'utf8'); } catch { /* La API sigue disponible si el host no permite persistir caché. */ }
-    return result;
-  })();
-  inFlight.set(cacheKey, request);
-  try { sendJson(response, 200, { ...(await request), cached: false }); }
-  catch (error) {
-    const status = error.status === 429 ? 429 : 502;
-    const code = ['api_key_invalid', 'rate_limited', 'api_invalid_response'].includes(error.message) ? error.message : error.status === 400 ? 'api_request_rejected' : 'upstream_error';
-    sendJson(response, status, { code, upstreamStatus: error.status ?? null, responseFields: error.responseFields, message: 'MobileAPI no pudo cargar el catálogo. Se puede seguir usando el catálogo local.' });
-  } finally { inFlight.delete(cacheKey); }
-}
-
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
   if (url.pathname === '/api/mobileapi/catalog') {
     if (request.method !== 'GET') return sendJson(response, 405, { code: 'method_not_allowed', message: 'Solo se permite GET.' });
-    return getPhoneCatalog(response);
+    const result = await getCatalogPage(process.env.MOBILEAPI_API_KEY, url.searchParams);
+    return sendJson(response, result.status, result.body);
   }
   if (url.pathname === '/api/mobileapi/device') {
     if (request.method !== 'GET') return sendJson(response, 405, { code: 'method_not_allowed', message: 'Solo se permite GET.' });

@@ -16,7 +16,11 @@ Node.js 20 o superior y npm.
 
 2. Arranca la app con `npm run dev`.
 
-La clave solo se lee en el servidor Node; no se envía al bundle del navegador. Al cargar el catálogo, el servidor consulta una página de hasta 50 dispositivos por marca para Apple, Samsung, Google y Xiaomi. La respuesta se guarda durante 30 días, por lo que la primera carga puede consumir hasta cuatro solicitudes y las siguientes usan la caché. Las fichas del catálogo editorial pueden hacer una búsqueda puntual adicional, también guardada durante 30 días. El plan gratuito documenta 50 solicitudes por mes y 5 por minuto.
+La clave solo se lee en el servidor; no se envía al navegador. El catálogo solicita 20 teléfonos por página y busca en MobileAPI por nombre, fabricante o año. La búsqueda espera 500 ms después de escribir. Los resultados de búsqueda pueden incluir menos de 20 teléfonos cuando MobileAPI devuelve otros tipos de dispositivos.
+
+La ruta `/api/mobileapi/catalog?page=1&limit=20&q=Samsung` acepta `page`, `limit` (hasta 50) y `q` opcional. Un año como `2024` busca por año, y `Samsung 2024` filtra los resultados de Samsung por año. Los filtros de veredicto y categoría se aplican al catálogo editorial local, que contiene las evaluaciones disponibles.
+
+Cada página nueva puede consumir un crédito de MobileAPI. El servidor reutiliza resultados durante 24 horas cuando conserva la instancia y Vercel puede almacenarlos en su CDN. La caché de Vercel es regional y puede desalojar respuestas antes de ese plazo. Las consultas puntuales de fichas editoriales también consumen créditos cuando no están en caché. Revisa la cuota de tu plan en MobileAPI.
 
 ### Despliegue en Vercel
 
